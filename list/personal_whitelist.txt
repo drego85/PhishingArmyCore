@@ -786,6 +786,8 @@ link.me
 ume.la
 # Biolink: link-in-bio profiles share URL paths on the same hostname
 biolink.website
+# FormSubmit: independent websites submit forms through paths on a shared hostname
+formsubmit.co
 # Hoxhunt: authorized phishing simulations for security awareness training
 authentication.ms
 security.email-microsoft.com

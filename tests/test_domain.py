@@ -141,6 +141,26 @@ class DomainTests(unittest.TestCase):
                     {"ume.la.example.com", "synthetic-unrelated-shortener.la"},
                 )
 
+    def test_formsubmit_endpoints_are_allowed_without_exempting_other_hosts(self):
+        root = Path(__file__).resolve().parent.parent / "list"
+        personal = load_domain_file(root / "personal_whitelist.txt", required=True)
+        path_shared = load_domain_file(root / "path_shared_services.txt", required=True)
+        self.assertIn("formsubmit.co", personal)
+        self.assertIn("formsubmit.co", path_shared)
+        policy = WhitelistPolicy(set(), personal, set(), path_shared)
+        self.assertEqual(
+            balanced_domains(
+                {
+                    "formsubmit.co",
+                    "www.formsubmit.co",
+                    "https://formsubmit.co/synthetic-endpoint",
+                    "https://formsubmit.co.example.com/synthetic-phishing-page",
+                },
+                policy,
+            ),
+            {"formsubmit.co.example.com"},
+        )
+
     def test_biolink_profiles_are_allowed_without_exempting_unrelated_domains(self):
         root = Path(__file__).resolve().parent.parent / "list"
         personal = load_domain_file(root / "personal_whitelist.txt", required=True)

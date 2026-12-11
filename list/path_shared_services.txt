@@ -9,3 +9,5 @@ link.me
 release-assets.githubusercontent.com
 # Ume.la short links share the same hostname across independent users.
 ume.la
+# Independent form submissions share this hostname and use separate URL paths.
+formsubmit.co
