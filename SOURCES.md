@@ -15,7 +15,7 @@ Phishing Army consumes current source snapshots only. It does not paginate into 
 | urlscan.io | Search API, 1,000 newest results | API key; public scans tagged `phishing` or `malicious`, HTTP status 200; no date cutoff; only `task.url` is used |
 | PhishStats | Search API | Public anonymous access; newest 100 records only |
 | StalkPhish | `/api/v1/last` | Token; live window and maximum results are determined by the subscribed plan (currently Free) |
-| URLAbuse, operated by NetSSR | `https://urlabuse.com/get_record_by_rowid`, 100 newest records | Registered email and token; no `rowid`, pagination or retained cursor; only records with `rtype=phishing` are accepted; one request per three-hour build, without immediate retries (provider recommends at least five minutes between calls); [CC BY 4.0](https://urlabuse.com/terms.html) attribution required |
+| [URLAbuse](https://urlabuse.com/), operated by NetSSR | `https://urlabuse.com/get_record_by_rowid`, 100 newest records | Registered email and token; no `rowid`, pagination or retained cursor; only records with `rtype=phishing` are accepted; one request per three-hour build, without immediate retries (provider recommends at least five minutes between calls). Data published from 1 January 2027 is CC BY-NC 4.0 and commercial use of those entries requires NetSSR membership. Earlier data remains CC BY 4.0. [URLAbuse terms](https://urlabuse.com/terms.html) |
 | AntiPhish.org | `/v1/search` | Public; records are locally restricted to `threat_type=phishing`; use is authorized by the AntiPhish.org team |
 
 ## Whitelist inputs
@@ -80,7 +80,7 @@ No resource domains, redirect targets or other urlscan.io page dependencies are 
 
 Each provider remains the owner of its data and service. Phishing Army's public usage notice does not grant or sublicense rights over upstream data. Organizations and commercial users are responsible for reviewing the current terms, attribution requirements, rate limits and redistribution permissions of every active source and for obtaining any authorization required for their own use case.
 
-URLAbuse data and services are licensed under CC BY 4.0 unless otherwise noted. Phishing Army credits URLAbuse and NetSSR, links to `https://urlabuse.com/`, filters its current 100-record API window to phishing, and does not imply endorsement.
+NetSSR has given Phishing Army written permission to continue publishing domains derived from URLAbuse in its free public feed with attribution to URLAbuse and NetSSR. This permission covers Phishing Army's publication, including when the project accepts voluntary donations. Downstream users who use entries derived from URLAbuse data published from 1 January 2027 in a commercial service need their own NetSSR membership. Phishing Army filters the current API window to phishing and normalizes URLs to domains. See the [URLAbuse terms](https://urlabuse.com/terms.html).
 
 Voluntary donations to Phishing Army support development, generation, hosting and distribution. They do not purchase upstream licensing rights, priority support, a service-level agreement, endorsement or influence over blocking decisions. API credentials must never be committed, logged or embedded in generated feeds.
 
