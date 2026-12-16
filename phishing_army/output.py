@@ -52,8 +52,6 @@ def _banner(
         "StalkPhish, URLAbuse (NetSSR) and AntiPhish.org.",
         "URLAbuse data published from 1 January 2027: CC BY-NC 4.0.",
         "Commercial use of those entries requires NetSSR membership.",
-        "URLAbuse data published before that date remains CC BY 4.0.",
-        "URLAbuse terms: https://urlabuse.com/terms.html",
         "",
         "Expires: 4 hours",
         f"Generated: {generated}",
