@@ -100,8 +100,20 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(values, ["https://bad.example/a"])
         params = client.calls[0][1]["params"]
         self.assertIn('task.tags:("phishing" OR "malicious")', params["q"])
+        self.assertIn('AND NOT task.tags:"possiblethreat"', params["q"])
         self.assertNotIn("date:", params["q"])
         self.assertNotIn("sinking-yachts", params["q"])
+
+    def test_urlscan_excludes_only_scans_tagged_possiblethreat(self):
+        client = Client({"results": [
+            {"task": {"url": "https://skip.example/", "tags": ["phishing", "possiblethreat"]}},
+            {"task": {"url": "https://keep.example/old", "tags": [" PossibleThreat "]}},
+            {"task": {"url": "https://keep.example/new", "tags": ["malicious"]}},
+        ]})
+        self.assertEqual(
+            list(fetch_urlscan(client, Settings())),
+            ["https://keep.example/new"],
+        )
 
     def test_urlabuse_uses_latest_window_and_filters_phishing(self):
         client = Client(

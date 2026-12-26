@@ -140,14 +140,25 @@ def fetch_urlscan(client: HttpClient, settings: Settings) -> Iterable[str]:
         "https://urlscan.io/api/v1/search/",
         headers={"API-Key": settings.urlscan_token},
         params={
-            "q": 'task.visibility:"public" AND task.tags:("phishing" OR "malicious") AND page.status:200',
+            "q": (
+                'task.visibility:"public" AND task.tags:("phishing" OR "malicious") '
+                'AND page.status:200 AND NOT task.tags:"possiblethreat"'
+            ),
             "size": 1000,
             "datasource": "scans",
         },
     )
     for record in _api_records(response.json(), ("results",), "urlscan.io"):
         task = record.get("task")
-        value = task.get("url") if isinstance(task, dict) else None
+        if not isinstance(task, dict):
+            continue
+        tags = task.get("tags")
+        if isinstance(tags, list) and any(
+            isinstance(tag, str) and tag.strip().lower() == "possiblethreat"
+            for tag in tags
+        ):
+            continue
+        value = task.get("url")
         if value:
             yield str(value)
 
