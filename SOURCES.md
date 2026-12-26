@@ -12,7 +12,7 @@ Phishing Army consumes current source snapshots only. It does not paginate into 
 | OpenPhish | Public community feed | Public; current feed snapshot |
 | CERT.PL | `https://hole.cert.pl/domains/v2/domains.txt` | Public; active domains from the latest six months. Removed entries disappear from the feed |
 | Phishunt | `https://phishunt.io/feed.txt` | Public; current feed snapshot |
-| urlscan.io | Search API, up to 1,000 newest matching results | API key; public scans tagged `phishing` or `malicious`, HTTP status 200; excludes scans tagged `possiblethreat`; no local date cutoff; only `task.url` is used |
+| urlscan.io | Search API, up to 1,000 newest matching results | API key; public scans tagged `phishing`, `malicious` or `smishing`, HTTP status 200; excludes scans tagged `possiblethreat`; no local date cutoff; only `task.url` is used |
 | PhishStats | Search API | Public anonymous access; newest 100 records only |
 | StalkPhish | `/api/v1/last` | Token; live window and maximum results are determined by the subscribed plan (currently Free) |
 | [URLAbuse](https://urlabuse.com/), operated by NetSSR | `https://urlabuse.com/get_record_by_rowid`, 100 newest records | Registered email and token; no `rowid`, pagination or retained cursor; only records with `rtype=phishing` are accepted; one request per three-hour build, without immediate retries (provider recommends at least five minutes between calls). Data published from 1 January 2027 is CC BY-NC 4.0 and commercial use of those entries requires NetSSR membership. Earlier data remains CC BY 4.0. [URLAbuse terms](https://urlabuse.com/terms.html) |
@@ -73,7 +73,7 @@ Both hostnames are declared in `phishing_army.builder.TEST_DOMAINS` and added to
 - Stop Forum Spam: its purpose and freshness do not align closely enough with a phishing-only list.
 - IsItPhishing: no suitable current public feed was identified.
 - urlscan.io tags `sinking-yachts` and `#phishing`: intentionally excluded. The query has no six-hour cutoff because older live phishing reports remain useful.
-- urlscan.io scans tagged `possiblethreat` are excluded even when the submitter also adds `phishing` or `malicious`. This applies to individual scans. Other eligible scans and other sources can still contribute the same hostname.
+- urlscan.io scans tagged `possiblethreat` are excluded even when the submitter also adds `phishing`, `malicious` or `smishing`. This applies to individual scans. Other eligible scans and other sources can still contribute the same hostname.
 
 No resource domains, redirect targets or other urlscan.io page dependencies are inferred automatically. This avoids turning a single malicious page into a block against shared infrastructure.
 

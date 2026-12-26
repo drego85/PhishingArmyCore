@@ -141,7 +141,7 @@ def fetch_urlscan(client: HttpClient, settings: Settings) -> Iterable[str]:
         headers={"API-Key": settings.urlscan_token},
         params={
             "q": (
-                'task.visibility:"public" AND task.tags:("phishing" OR "malicious") '
+                'task.visibility:"public" AND task.tags:("phishing" OR "malicious" OR "smishing") '
                 'AND page.status:200 AND NOT task.tags:"possiblethreat"'
             ),
             "size": 1000,
