@@ -47,6 +47,8 @@ Google Cloud Storage is a reviewed exception with two documented addressing styl
 
 `link.me` is a path-based link-in-bio platform: individual creator pages share the same hostname. It is explicitly allowed in `list/personal_whitelist.txt` and classified in `list/path_shared_services.txt` because blocking one reported page at DNS level would also block unrelated legitimate pages.
 
+EVG (https://www.e.vg/) is also explicitly allowlisted as a shared URL shortener. The exception covers its short-link hostnames. Destination domains remain eligible for blocking.
+
 `ume.la` is a [shared URL-shortening service](https://ume.la/). It is explicitly allowed in `list/personal_whitelist.txt` and classified in `list/path_shared_services.txt`, consistent with the policy of avoiding wholesale DNS blocks against shared shorteners. Individual redirect paths cannot be isolated by a DNS domain blocklist. This exception is not a certification that every shortened link or destination is safe, does not invalidate upstream reports about individual URLs, and does not automatically allowlist other domains operated by the provider.
 
 `biolink.website` is similarly a [link-in-bio platform](https://biolink.website/) with user profiles addressed through URL paths. It is explicitly allowed in `list/personal_whitelist.txt` and classified in `list/path_shared_services.txt` to avoid blocking unrelated creators and businesses because of individual abusive profiles. This is a DNS-level collateral-damage decision, not a certification that every profile or linked destination is safe. Other similarly named domains are not automatically allowlisted.

@@ -784,6 +784,8 @@ qrcodechimp.page
 link.me
 # Ume.la: shared URL shortener; individual redirect paths cannot be blocked at DNS level
 ume.la
+# EVG serves short links for multiple users on shared hostnames.
+e.vg
 # Biolink: link-in-bio profiles share URL paths on the same hostname
 biolink.website
 # FormSubmit: independent websites submit forms through paths on a shared hostname

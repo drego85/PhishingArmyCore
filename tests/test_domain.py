@@ -141,6 +141,21 @@ class DomainTests(unittest.TestCase):
                     {"ume.la.example.com", "synthetic-unrelated-shortener.la"},
                 )
 
+    def test_evg_shortener_exception_survives_popularity_list_changes(self):
+        root = Path(__file__).resolve().parent.parent / "list"
+        for filename in ("personal_whitelist.txt", "path_shared_services.txt"):
+            with self.subTest(filename=filename):
+                entries = load_domain_file(root / filename, required=True)
+                self.assertIn("e.vg", entries)
+                policy = WhitelistPolicy(
+                    set(), entries if filename == "personal_whitelist.txt" else set(),
+                    set(), entries if filename == "path_shared_services.txt" else set(),
+                )
+                self.assertEqual(
+                    balanced_domains({"e.vg", "https://www.e.vg/example", "example.evil.com"}, policy),
+                    {"example.evil.com"},
+                )
+
     def test_formsubmit_endpoints_are_allowed_without_exempting_other_hosts(self):
         root = Path(__file__).resolve().parent.parent / "list"
         personal = load_domain_file(root / "personal_whitelist.txt", required=True)

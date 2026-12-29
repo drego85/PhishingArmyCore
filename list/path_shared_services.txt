@@ -9,5 +9,7 @@ link.me
 release-assets.githubusercontent.com
 # Ume.la short links share the same hostname across independent users.
 ume.la
+# EVG serves short links for multiple users on shared hostnames.
+e.vg
 # Independent form submissions share this hostname and use separate URL paths.
 formsubmit.co
